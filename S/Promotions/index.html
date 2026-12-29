@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data Market | Online Shopping</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .product-card {
+            transition: all 0.25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .cart-panel {
+            transition: transform 0.3s ease;
+        }
+
+        .hidden-cart {
+            transform: translateX(100%);
+        }
+
+        .overlay {
+            background: rgba(0,0,0,0.45);
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!-- TOP ANNOUNCEMENT -->
+<div class="bg-gray-700 text-white text-center text-sm py-2 px-4">
+    🇿🇦 Shop local. Save more. Enjoy shopping with Data Market!
+</div>
+
+
+<!-- NAVIGATION -->
+<header class="bg-white shadow-sm sticky top-0 z-40">
+
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+
+        <!-- LOGO -->
+        <a href="#" class="text-2xl font-extrabold text-black-700">
+            Data<span class="text-gray-900">Market.</span>
+        </a>
+
+        <!-- SEARCH -->
+        <div class="hidden md:flex flex-1 max-w-xl mx-10">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for products..."
+                class="w-full border border-gray-300 rounded-l-lg px-4 py-3 outline-none focus:border-gray-600"
+            >
+
+            <button class="bg-gray-700 text-white px-6 rounded-r-lg hover:bg-gray-800">
+                Search
+            </button>
+
+        </div>
+
+        <!-- CART BUTTON -->
+        <button onclick="toggleCart(true)"
+            class="relative flex items-center gap-2 bg-gray-50 text-gray-800 px-4 py-3 rounded-lg hover:bg-gray-100">
+
+            <span class="text-xl">🛒</span>
+
+            <span class="font-semibold hidden sm:inline">Cart</span>
+
+            <span id="cartCount"
+                class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center">
+                0
+            </span>
+
+        </button>
+
+    </div>
+
+    <!-- MOBILE SEARCH -->
+    <div class="md:hidden px-4 pb-4">
+        <input
+            type="text"
+            id="mobileSearch"
+            placeholder="Search products..."
+            class="w-full border rounded-lg px-4 py-3 outline-none focus:border-gray-600"
+        >
+    </div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="bg-gray-700 text-white">
+
+    <div class="max-w-7xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+
+        <div>
+
+            <span class="bg-gray-600 px-4 py-2 rounded-full text-sm">
+                Welcome to Data Market
+            </span>
+
+            <h1 class="text-4xl md:text-6xl font-extrabold mt-6 leading-tight">
+                Great Deals.<br>
+                Everyday Prices.
+            </h1>
+
+            <p class="text-gray-100 mt-6 text-lg">
+                Rediscover data collection rewards and money back. Affordable everyday essentials, Airtime, data, electricity and much more.
+            </p>
+
+            <a href="#products"
+                class="inline-block mt-8 bg-white text-gray-800 font-bold px-8 py-4 rounded-lg hover:bg-gray-100">
+                Shop Now →
+            </a>
+
+        </div>
+
+        <div class="hidden md:block">
+
+            <img
+                src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=900"
+                alt="Online shopping"
+                class="rounded-2xl shadow-2xl w-full h-80 object-cover"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BENEFITS -->
+<section class="bg-white border-b">
+
+    <div class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+
+        <div>
+            <div class="text-2xl">🚚</div>
+            <p class="font-semibold mt-2 text-sm">Affordable Delivery</p>
+        </div>
+
+        <div>
+            <div class="text-2xl">💳</div>
+            <p class="font-semibold mt-2 text-sm">Secure Payments</p>
+        </div>
+
+        <div>
+            <div class="text-2xl">⭐</div>
+            <p class="font-semibold mt-2 text-sm">Quality Products</p>
+        </div>
+
+        <div>
+            <div class="text-2xl">🇿🇦</div>
+            <p class="font-semibold mt-2 text-sm">Made for South Africa</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN PRODUCTS -->
+<section id="products" class="max-w-7xl mx-auto px-4 py-16">
+
+    <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-10">
+
+        <div>
+            <h2 class="text-3xl font-extrabold">Popular Products</h2>
+
+            <p class="text-gray-500 mt-2">
+                Find something you love at a great price.
+            </p>
+        </div>
+
+        <select id="sortSelect"
+            class="border border-gray-300 rounded-lg px-4 py-3 bg-white outline-none">
+
+            <option value="default">Sort: Recommended</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- CATEGORY FILTERS -->
+    <div class="flex gap-3 overflow-x-auto pb-5 mb-6">
+
+        <button onclick="filterCategory('All', this)"
+            class="category-btn bg-gray-700 text-white px-6 py-3 rounded-full whitespace-nowrap">
+            All Products
+        </button>
+
+        <button onclick="filterCategory('Electronics', this)"
+            class="category-btn bg-white border px-6 py-3 rounded-full whitespace-nowrap">
+            Electronics
+        </button>
+
+        <button onclick="filterCategory('Fashion', this)"
+            class="category-btn bg-white border px-6 py-3 rounded-full whitespace-nowrap">
+            Fashion
+        </button>
+
+        <button onclick="filterCategory('Home', this)"
+            class="category-btn bg-white border px-6 py-3 rounded-full whitespace-nowrap">
+            Home & Living
+        </button>
+
+        <button onclick="filterCategory('Beauty', this)"
+            class="category-btn bg-white border px-6 py-3 rounded-full whitespace-nowrap">
+            Beauty
+        </button>
+
+        <button onclick="filterCategory('Food', this)"
+            class="category-btn bg-white border px-6 py-3 rounded-full whitespace-nowrap">
+            Food & Grocery
+        </button>
+
+    </div>
+
+
+    <!-- PRODUCT GRID -->
+    <div id="productGrid"
+        class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+
+    </div>
+
+    <div id="noResults" class="hidden text-center py-16 text-gray-500">
+        <div class="text-5xl mb-4">🔎</div>
+        <h3 class="text-xl font-bold">No products found</h3>
+        <p>Try another search or category.</p>
+    </div>
+
+</section>
+
+
+<!-- PROMOTIONAL BANNER -->
+<section class="max-w-7xl mx-auto px-4 pb-16">
+
+    <div class="bg-yellow-400 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row justify-between items-center gap-6">
+
+        <div>
+            <h2 class="text-3xl font-extrabold text-gray-900">
+                Shopping Made Simple!
+            </h2>
+
+            <p class="mt-3 text-gray-800">
+                Great everyday products without breaking the bank.
+            </p>
+        </div>
+
+        <a href="#products"
+            class="bg-gray-900 text-white px-8 py-4 rounded-lg font-bold hover:bg-gray-800">
+            Explore Products
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white">
+
+    <div class="max-w-7xl mx-auto px-4 py-12 grid md:grid-cols-3 gap-10">
+
+        <div>
+
+            <h2 class="text-2xl font-extrabold">
+                Data<span class="text-gray-400">Market.</span>
+            </h2>
+
+            <p class="text-gray-400 mt-4 text-sm leading-6">
+                Your everyday online shopping destination.
+                Affordable products for every South African household.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3 class="font-bold mb-4">Quick Links</h3>
+
+            <ul class="space-y-3 text-gray-400 text-sm">
+                <li><a href="#" class="hover:text-white">Home</a></li>
+                <li><a href="#products" class="hover:text-white">Products</a></li>
+                <li><a href="#" class="hover:text-white">About Us</a></li>
+                <li><a href="#" class="hover:text-white">Contact</a></li>
+            </ul>
+
+        </div>
+
+        <div>
+
+            <h3 class="font-bold mb-4">Customer Support</h3>
+
+            <ul class="space-y-3 text-gray-400 text-sm">
+                <li>Delivery Information</li>
+                <li>Returns & Refunds</li>
+                <li>Privacy Policy</li>
+                <li>Terms & Conditions</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="border-t border-gray-800 text-center text-gray-500 text-sm py-6">
+        © 2026 Data Market. All rights reserved.
+    </div>
+
+</footer>
+
+
+<!-- CART OVERLAY -->
+<div id="cartOverlay"
+    onclick="toggleCart(false)"
+    class="hidden fixed inset-0 overlay z-50">
+</div>
+
+
+<!-- SHOPPING CART SIDEBAR -->
+<div id="cartPanel"
+    class="cart-panel hidden-cart fixed top-0 right-0 w-full sm:w-96 h-full bg-white z-[60] shadow-2xl flex flex-col">
+
+    <div class="p-5 border-b flex justify-between items-center">
+
+        <h2 class="text-xl font-bold">Your Shopping Cart</h2>
+
+        <button onclick="toggleCart(false)"
+            class="text-2xl text-gray-500">
+            ×
+        </button>
+
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5">
+
+        <div class="text-center py-16 text-gray-400">
+            Your cart is empty.
+        </div>
+
+    </div>
+
+    <div class="border-t p-5">
+
+        <div class="flex justify-between text-lg font-bold mb-5">
+            <span>Subtotal</span>
+            <span id="cartTotal">R0.00</span>
+        </div>
+
+        <p class="text-xs text-gray-500 mb-4">
+            Delivery charges, if applicable, are calculated separately.
+        </p>
+
+        <button onclick="checkout()"
+            class="w-full bg-gray-700 text-white py-4 rounded-lg font-bold hover:bg-gray-800">
+            Proceed to Checkout →
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+// PRODUCT DATABASE
+
+const products = [
+
+    {
+        id: 1,
+        name: "Wireless Bluetooth Earphones",
+        category: "Electronics",
+        price: 199,
+        oldPrice: 249,
+        rating: 4.8,
+        badge: "Best Seller",
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+    },
+
+    {
+        id: 2,
+        name: "Classic Wrist Watch",
+        category: "Fashion",
+        price: 149,
+        oldPrice: 199,
+        rating: 4.5,
+        badge: "Popular",
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+    },
+
+    {
+        id: 3,
+        name: "Stainless Steel Water Bottle",
+        category: "Home",
+        price: 89,
+        oldPrice: 120,
+        rating: 4.7,
+        badge: "Deal",
+        image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500"
+    },
+
+    {
+        id: 4,
+        name: "Women's Casual Handbag",
+        category: "Fashion",
+        price: 220,
+        oldPrice: 250,
+        rating: 4.6,
+        badge: "Trending",
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"
+    },
+
+    {
+        id: 5,
+        name: "Modern Sunglasses",
+        category: "Fashion",
+        price: 99,
+        oldPrice: 149,
+        rating: 4.4,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"
+    },
+
+    {
+        id: 6,
+        name: "Ceramic Coffee Mug",
+        category: "Home",
+        price: 59,
+        oldPrice: 79,
+        rating: 4.7,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500"
+    },
+
+    {
+        id: 7,
+        name: "Portable Bluetooth Speaker",
+        category: "Electronics",
+        price: 249,
+        oldPrice: 299,
+        rating: 4.8,
+        badge: "Hot Deal",
+        image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"
+    },
+
+    {
+        id: 8,
+        name: "Decorative Home Cushion",
+        category: "Home",
+        price: 79,
+        oldPrice: 99,
+        rating: 4.3,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=500"
+    },
+
+    {
+        id: 9,
+        name: "Skincare Face Cream",
+        category: "Beauty",
+        price: 129,
+        oldPrice: 159,
+        rating: 4.6,
+        badge: "Popular",
+        image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500"
+    },
+
+    {
+        id: 10,
+        name: "Reusable Shopping Bag",
+        category: "Home",
+        price: 50,
+        oldPrice: 65,
+        rating: 4.2,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1544816155-12df9643f363?w=500"
+    },
+
+    {
+        id: 11,
+        name: "Casual Sneakers",
+        category: "Fashion",
+        price: 250,
+        oldPrice: 299,
+        rating: 4.7,
+        badge: "Best Seller",
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+    },
+
+    {
+        id: 12,
+        name: "Premium Ground Coffee",
+        category: "Food",
+        price: 85,
+        oldPrice: 110,
+        rating: 4.5,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500"
+    }
+
+];
+
+
+// CART
+
+let cart = [];
+
+let currentCategory = "All";
+
+
+// FORMAT SOUTH AFRICAN CURRENCY
+
+function money(amount) {
+
+    return new Intl.NumberFormat("en-ZA", {
+        style: "currency",
+        currency: "ZAR"
+    }).format(amount);
+
+}
+
+
+// DISPLAY PRODUCTS
+
+function displayProducts(list = products) {
+
+    const grid = document.getElementById("productGrid");
+
+    grid.innerHTML = "";
+
+    document.getElementById("noResults").classList.toggle(
+        "hidden",
+        list.length !== 0
+    );
+
+    list.forEach(product => {
+
+        const card = document.createElement("div");
+
+        card.className =
+            "product-card bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm";
+
+        card.innerHTML = `
+
+            <div class="relative overflow-hidden bg-gray-100">
+
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    loading="lazy"
+                    class="product-image w-full h-40 sm:h-52 object-cover"
+                >
+
+                ${product.badge ? `
+                    <span class="absolute top-3 left-3 bg-gray-700 text-white text-xs px-3 py-1 rounded-full">
+                        ${product.badge}
+                    </span>
+                ` : ""}
+
+            </div>
+
+            <div class="p-4">
+
+                <p class="text-xs text-gray-400 mb-2">
+                    ${product.category}
+                </p>
+
+                <h3 class="font-semibold text-sm sm:text-base min-h-10">
+                    ${product.name}
+                </h3>
+
+                <div class="text-yellow-500 text-sm mt-2">
+                    ★★★★★
+                    <span class="text-gray-500">
+                        ${product.rating}
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2 mt-3 flex-wrap">
+
+                    <span class="text-lg font-extrabold text-gray-700">
+                        ${money(product.price)}
+                    </span>
+
+                    <span class="text-xs text-gray-400 line-through">
+                        ${money(product.oldPrice)}
+                    </span>
+
+                </div>
+
+                <button
+                    onclick="addToCart(${product.id})"
+                    class="w-full mt-4 bg-gray-700 text-white py-3 rounded-lg text-sm font-semibold hover:bg-gray-800">
+
+                    + Add to Cart
+
+                </button>
+
+            </div>
+
+        `;
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+// FILTER PRODUCTS
+
+function filterCategory(category, button) {
+
+    currentCategory = category;
+
+    document.querySelectorAll(".category-btn").forEach(btn => {
+
+        btn.classList.remove("bg-gray-700", "text-white");
+
+        btn.classList.add("bg-white");
+
+    });
+
+    button.classList.add("bg-gray-700", "text-white");
+
+    button.classList.remove("bg-white");
+
+    applyFilters();
+
+}
+
+
+// SEARCH PRODUCTS
+
+function applyFilters() {
+
+    const search = (
+        document.getElementById("searchInput").value ||
+        document.getElementById("mobileSearch").value
+    ).toLowerCase();
+
+    let filtered = products.filter(product => {
+
+        const matchesCategory =
+            currentCategory === "All" ||
+            product.category === currentCategory;
+
+        const matchesSearch =
+            product.name.toLowerCase().includes(search) ||
+            product.category.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+    const sort = document.getElementById("sortSelect").value;
+
+    if (sort === "low") {
+
+        filtered.sort((a, b) => a.price - b.price);
+
+    } else if (sort === "high") {
+
+        filtered.sort((a, b) => b.price - a.price);
+
+    }
+
+    displayProducts(filtered);
+
+}
+
+
+// SEARCH INPUT EVENTS
+
+document.getElementById("searchInput").addEventListener("input", function() {
+
+    document.getElementById("mobileSearch").value = this.value;
+
+    applyFilters();
+
+});
+
+document.getElementById("mobileSearch").addEventListener("input", function() {
+
+    document.getElementById("searchInput").value = this.value;
+
+    applyFilters();
+
+});
+
+document.getElementById("sortSelect").addEventListener("change", applyFilters);
+
+
+// ADD TO CART
+
+function addToCart(id) {
+
+    const product = products.find(p => p.id === id);
+
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+            ...product,
+            quantity: 1
+        });
+
+    }
+
+    updateCart();
+
+    // Small confirmation message
+
+    alert(product.name + " added to your cart!");
+
+}
+
+
+// REMOVE FROM CART
+
+function removeFromCart(id) {
+
+    cart = cart.filter(item => item.id !== id);
+
+    updateCart();
+
+}
+
+
+// CHANGE QUANTITY
+
+function changeQuantity(id, amount) {
+
+    const item = cart.find(p => p.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+
+        removeFromCart(id);
+
+    } else {
+
+        updateCart();
+
+    }
+
+}
+
+
+// UPDATE CART
+
+function updateCart() {
+
+    const cartItems = document.getElementById("cartItems");
+
+    const cartCount = document.getElementById("cartCount");
+
+    const cartTotal = document.getElementById("cartTotal");
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    let count = 0;
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = `
+            <div class="text-center py-16 text-gray-400">
+                <div class="text-5xl mb-4">🛒</div>
+                Your cart is empty.
+            </div>
+        `;
+
+    }
+
+    cart.forEach(item => {
+
+        total += item.price * item.quantity;
+
+        count += item.quantity;
+
+        const row = document.createElement("div");
+
+        row.className = "flex gap-4 mb-6 border-b pb-5";
+
+        row.innerHTML = `
+
+            <img
+                src="${item.image}"
+                class="w-20 h-20 object-cover rounded-lg"
+                alt="${item.name}"
+            >
+
+            <div class="flex-1">
+
+                <h3 class="font-semibold text-sm">
+                    ${item.name}
+                </h3>
+
+                <p class="text-gray-700 font-bold mt-1">
+                    ${money(item.price)}
+                </p>
+
+                <div class="flex items-center gap-3 mt-3">
+
+                    <button
+                        onclick="changeQuantity(${item.id}, -1)"
+                        class="bg-gray-100 w-7 h-7 rounded">
+                        -
+                    </button>
+
+                    <span>${item.quantity}</span>
+
+                    <button
+                        onclick="changeQuantity(${item.id}, 1)"
+                        class="bg-gray-100 w-7 h-7 rounded">
+                        +
+                    </button>
+
+                    <button
+                        onclick="removeFromCart(${item.id})"
+                        class="text-red-500 text-xs ml-auto">
+                        Remove
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+        cartItems.appendChild(row);
+
+    });
+
+    cartCount.textContent = count;
+
+    cartTotal.textContent = money(total);
+
+}
+
+
+// OPEN AND CLOSE CART
+
+function toggleCart(open) {
+
+    const panel = document.getElementById("cartPanel");
+
+    const overlay = document.getElementById("cartOverlay");
+
+    if (open) {
+
+        panel.classList.remove("hidden");
+
+        overlay.classList.remove("hidden");
+
+        requestAnimationFrame(() => {
+            panel.classList.remove("hidden-cart");
+        });
+
+    } else {
+
+        panel.classList.add("hidden-cart");
+
+        overlay.classList.add("hidden");
+
+        setTimeout(() => {
+            panel.classList.add("hidden");
+        }, 300);
+
+    }
+
+}
+
+
+// CHECKOUT
+
+function checkout() {
+
+    if (cart.length === 0) {
+
+        alert("Your shopping cart is empty!");
+
+        return;
+
+    }
+
+    alert(
+        "Thank you for shopping with Data Market!\n\n" +
+        "Your order total is " +
+        money(cart.reduce((sum, item) =>
+            sum + item.price * item.quantity, 0
+        )) +
+        "\n\nCheckout integration coming soon."
+    );
+
+}
+
+
+// INITIALISE PAGE
+
+displayProducts();
+
+updateCart();
+
+</script>
+
+</body>
+</html>
