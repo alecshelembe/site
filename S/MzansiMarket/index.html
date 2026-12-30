@@ -1050,14 +1050,14 @@ function checkout() {
 
     alert(
         "Thank you for shopping with us! " +
-        "Your order total is R " +
+        "Your order total is " +
         money(cart.reduce((sum, item) =>
             sum + item.price * item.quantity, 0
         )) +
         "\n Complete your order with an bank payment to \n\n Bank: Capitec\n Type: Entrepreneur \n acc: 8642202239 \n ref: *secret pin* \n\n Show your reference number at the till. "
-		+ "\n With delivery your total is R " + money(cart.reduce((sum, item) =>
+		+ "\n With delivery your total is " + money(cart.reduce((sum, item) =>
             sum + 150 + item.price * item.quantity, 0
-        )) + "."
+        )+150) + "."
     );
 
 }
