@@ -399,12 +399,23 @@
             class="w-full bg-green-700 text-white py-4 rounded-lg font-bold hover:bg-green-800">
             Proceed to Checkout →
         </button>
-		 <a href="https://wa.me/2727237808" target="_blank" rel="noopener norefe>
-		   class="w-full bg-green-500 my-2 p-2 text-white my-2 p-2 rounded-lg font-bold hover:bg>
+		 <a href="#"
+		   onclick="event.preventDefault();
+		   window.open('https://wa.me/27727237808?text=' + encodeURIComponent('Hello, I>
+		   class="w-full bg-green-500 text-white my-2 p-2 rounded-lg font-bold hover:bg>
 		
 		    <i class="fab fa-whatsapp text-xl"></i>
-		    WhatsApp →
+		     WhatsApp →
+		    <span id="cart-total">
+		        <script>
+		            document.write(cart.reduce((sum, item) =>
+		                sum + item.price * item.quantity, 0
+		            ).toFixed(2));
+		        </script>
+		    </span>
+		
 		</a>
+
 
 
     </div>
