@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Mzansi Market | Data Collection</title>
+    <title>Mzansi Market | Daily Market</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -129,13 +129,12 @@
             </span>
 
             <h1 class="text-4xl md:text-6xl font-extrabold mt-6 leading-tight">
-                Great Deals.<br>
+                1 - 7 Harrison St, Marshalltown Johannesburg.<br>
                 Everyday Prices.
             </h1>
 
             <p class="text-green-100 mt-6 text-lg">
-                Rediscover data collection, rewards and money back. Affordable everyday essentials, electronics,
-                fashion, home products and much more. 
+                Faster, Quicker, cashless. Rediscover rewards and money back. Affordable everyday essentials, Groceries, Household and more.
             </p>
 
             <a href="#products"
@@ -223,19 +222,24 @@
             All Products
         </button>
 
-        <button onclick="filterCategory('Electronics', this)"
+        <button onclick="filterCategory('Snacks', this)"
             class="category-btn bg-white border px-6 py-3 rounded-full whitespace-nowrap">
-            Electronics
+            Snacks
         </button>
 
-        <button onclick="filterCategory('Fashion', this)"
+        <button onclick="filterCategory('Drinks', this)"
             class="category-btn bg-white border px-6 py-3 rounded-full whitespace-nowrap">
-            Fashion
+            Drinks
         </button>
 
-        <button onclick="filterCategory('Home', this)"
+        <button onclick="filterCategory('Sweet', this)"
             class="category-btn bg-white border px-6 py-3 rounded-full whitespace-nowrap">
-            Home & Living
+            Sweet
+        </button>
+
+        <button onclick="filterCategory('Groceries', this)"
+            class="category-btn bg-white border px-6 py-3 rounded-full whitespace-nowrap">
+            Groceries
         </button>
 
         <button onclick="filterCategory('Beauty', this)"
@@ -243,9 +247,14 @@
             Beauty
         </button>
 
+        <button onclick="filterCategory('Personal Care', this)"
+            class="category-btn bg-white border px-6 py-3 rounded-full whitespace-nowrap">
+            Personal Care
+        </button>
+
         <button onclick="filterCategory('Food', this)"
             class="category-btn bg-white border px-6 py-3 rounded-full whitespace-nowrap">
-            Food & Grocery
+            Food
         </button>
 
     </div>
@@ -331,6 +340,7 @@
                 <li>Returns & Refunds</li>
                 <li>Privacy Policy</li>
                 <li>Terms & Conditions</li>
+                <li>+27 72 723 7808</li>
             </ul>
 
         </div>
@@ -382,7 +392,7 @@
         </div>
 
         <p class="text-xs text-gray-500 mb-4">
-            Delivery charges, if applicable, are calculated separately.
+            Delivery charges, if applicable, are calculated separately. You must keep proof of payment! Send to +27 72 723 7808 (Whatsapp)
         </p>
 
         <button onclick="checkout()"
@@ -401,139 +411,246 @@
 // PRODUCT DATABASE
 
 const products = [
-
     {
         id: 1,
-        name: "Wireless Bluetooth Earphones",
-        category: "Electronics",
-        price: 199,
-        oldPrice: 249,
+        name: "Simba Potato Chips 120g",
+        category: "Snacks",
+        price: 18.99,
+        oldPrice: 21.99,
         rating: 4.8,
         badge: "Best Seller",
-        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+        image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=500"
     },
-
     {
         id: 2,
-        name: "Classic Wrist Watch",
-        category: "Fashion",
-        price: 149,
-        oldPrice: 199,
-        rating: 4.5,
+        name: "Coca-Cola Original 2L",
+        category: "Drinks",
+        price: 24.99,
+        oldPrice: 27.99,
+        rating: 4.9,
         badge: "Popular",
-        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+        image: "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=500"
     },
-
     {
         id: 3,
-        name: "Stainless Steel Water Bottle",
-        category: "Home",
-        price: 89,
-        oldPrice: 120,
+        name: "Stainless Steel Water Bottle 750ml",
+        category: "Household",
+        price: 89.99,
+        oldPrice: 119.99,
         rating: 4.7,
-        badge: "Deal",
+        badge: "Great Deal",
         image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500"
     },
-
     {
         id: 4,
-        name: "Women's Casual Handbag",
-        category: "Fashion",
-        price: 220,
-        oldPrice: 250,
+        name: "Mageu Traditional Drink 1L",
+        category: "Drinks",
+        price: 19.99,
+        oldPrice: 22.99,
         rating: 4.6,
-        badge: "Trending",
-        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"
+        badge: "Local Favourite",
+        image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500"
     },
-
     {
         id: 5,
-        name: "Modern Sunglasses",
-        category: "Fashion",
-        price: 99,
-        oldPrice: 149,
-        rating: 4.4,
+        name: "Oros Concentrated Drink 2L",
+        category: "Drinks",
+        price: 39.99,
+        oldPrice: 44.99,
+        rating: 4.5,
         badge: "",
-        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"
+        image: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=500"
     },
-
     {
         id: 6,
-        name: "Ceramic Coffee Mug",
-        category: "Home",
-        price: 59,
-        oldPrice: 79,
+        name: "Cadbury Dairy Milk Chocolate 80g",
+        category: "Sweets",
+        price: 19.99,
+        oldPrice: 23.99,
         rating: 4.7,
-        badge: "",
-        image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500"
+        badge: "Popular",
+        image: "https://images.unsplash.com/photo-1548907040-4d42a7f3b4b3?w=500"
     },
-
     {
         id: 7,
-        name: "Portable Bluetooth Speaker",
-        category: "Electronics",
-        price: 249,
-        oldPrice: 299,
+        name: "NikNaks Cheese Snacks 135g",
+        category: "Snacks",
+        price: 12.99,
+        oldPrice: 15.99,
         rating: 4.8,
         badge: "Hot Deal",
-        image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"
+        image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500"
     },
-
     {
         id: 8,
-        name: "Decorative Home Cushion",
-        category: "Home",
-        price: 79,
-        oldPrice: 99,
-        rating: 4.3,
-        badge: "",
-        image: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=500"
+        name: "Oreo Original Biscuits 133g",
+        category: "Snacks",
+        price: 22.99,
+        oldPrice: 26.99,
+        rating: 4.6,
+        badge: "Best Seller",
+        image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500"
     },
-
     {
         id: 9,
-        name: "Skincare Face Cream",
+        name: "Nivea Body Lotion 400ml",
         category: "Beauty",
-        price: 129,
-        oldPrice: 159,
+        price: 69.99,
+        oldPrice: 84.99,
         rating: 4.6,
         badge: "Popular",
         image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500"
     },
-
     {
         id: 10,
-        name: "Reusable Shopping Bag",
-        category: "Home",
-        price: 50,
-        oldPrice: 65,
-        rating: 4.2,
-        badge: "",
+        name: "Reusable Shopping Bag Large",
+        category: "Household",
+        price: 19.99,
+        oldPrice: 29.99,
+        rating: 4.5,
+        badge: "Eco Friendly",
         image: "https://images.unsplash.com/photo-1544816155-12df9643f363?w=500"
     },
-
     {
         id: 11,
-        name: "Casual Sneakers",
-        category: "Fashion",
-        price: 250,
-        oldPrice: 299,
-        rating: 4.7,
-        badge: "Best Seller",
-        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+        name: "Albany Superior White Bread 700g",
+        category: "Groceries",
+        price: 18.99,
+        oldPrice: 21.99,
+        rating: 4.8,
+        badge: "Everyday Essential",
+        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500"
     },
-
     {
         id: 12,
-        name: "Premium Ground Coffee",
-        category: "Food",
-        price: 85,
-        oldPrice: 110,
+        name: "Classic Salted Potato Chips 150g",
+        category: "Snacks",
+        price: 14.99,
+        oldPrice: 17.99,
         rating: 4.5,
         badge: "",
-        image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500"
+        image: "https://images.unsplash.com/photo-1518013431117-eb1465fa5752?w=500"
+    },
+    {
+        id: 13,
+        name: "Clover Full Cream Milk 2L",
+        category: "Groceries",
+        price: 34.99,
+        oldPrice: 39.99,
+        rating: 4.8,
+        badge: "Popular",
+        image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=500"
+    },
+    {
+        id: 14,
+        name: "Sunlight Dishwashing Liquid 750ml",
+        category: "Household",
+        price: 29.99,
+        oldPrice: 34.99,
+        rating: 4.7,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1585421514738-01798e348b17?w=500"
+    },
+    {
+        id: 15,
+        name: "Blue Ribbon Brown Bread 700g",
+        category: "Groceries",
+        price: 17.99,
+        oldPrice: 20.99,
+        rating: 4.6,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=500"
+    },
+    {
+        id: 16,
+        name: "Stoney Ginger Beer 2L",
+        category: "Drinks",
+        price: 24.99,
+        oldPrice: 27.99,
+        rating: 4.9,
+        badge: "Local Favourite",
+        image: "https://images.unsplash.com/photo-1543255006-d6395b6f1171?w=500"
+    },
+    {
+        id: 17,
+        name: "Lays Classic Potato Chips 120g",
+        category: "Snacks",
+        price: 24.99,
+        oldPrice: 27.99,
+        rating: 4.7,
+        badge: "Hot Deal",
+        image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=500"
+    },
+    {
+        id: 18,
+        name: "Fanta Orange 2L",
+        category: "Drinks",
+        price: 24.99,
+        oldPrice: 27.99,
+        rating: 4.6,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=500"
+    },
+    {
+        id: 19,
+        name: "Sunlight Laundry Bar Soap 500g",
+        category: "Household",
+        price: 22.99,
+        oldPrice: 25.99,
+        rating: 4.5,
+        badge: "Value Buy",
+        image: "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=500"
+    },
+    {
+        id: 20,
+        name: "Beacon Jelly Tots Sweets 100g",
+        category: "Sweets",
+        price: 16.99,
+        oldPrice: 19.99,
+        rating: 4.7,
+        badge: "Kids Favourite",
+        image: "https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?w=500"
+    },
+    {
+        id: 21,
+        name: "Peanut Butter 400g",
+        category: "Groceries",
+        price: 39.99,
+        oldPrice: 44.99,
+        rating: 4.6,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1589365278144-c9e705f843ba?w=500"
+    },
+    {
+        id: 22,
+        name: "White Sugar 2.5kg",
+        category: "Groceries",
+        price: 49.99,
+        oldPrice: 54.99,
+        rating: 4.8,
+        badge: "Everyday Essential",
+        image: "https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=500"
+    },
+    {
+        id: 23,
+        name: "Sunflower Cooking Oil 2L",
+        category: "Groceries",
+        price: 54.99,
+        oldPrice: 59.99,
+        rating: 4.7,
+        badge: "Popular",
+        image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500"
+    },
+    {
+        id: 24,
+        name: "Colgate Triple Action Toothpaste 100ml",
+        category: "Personal Care",
+        price: 24.99,
+        oldPrice: 29.99,
+        rating: 4.6,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=500"
     }
-
 ];
 
 
@@ -936,7 +1053,7 @@ function checkout() {
         money(cart.reduce((sum, item) =>
             sum + item.price * item.quantity, 0
         )) +
-        "\n\n Complete your order with an bank payment to \n\n bank: Capitec\n\n type: Entrepreneur \n\n accnum: 8642202239 "
+        "\n\n Complete your order with an bank payment to \n\n Bank: Capitec\n\n Type: Entrepreneur \n\n acc: 8642202239 "
     );
 
 }
