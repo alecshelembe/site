@@ -424,7 +424,7 @@
 
 		let message = 'Hello Mzansi Market!'; message += 'May I place the following order: ';
 
-		cart.forEach((item, index) => { message += (index + 1) + '. ' + item.name; message += ' Qty: ' + item.quantity;});
+		cart.forEach((item, index) => { message += item.name; message += ' Qty: ' + item.quantity + ': ';});
 		
 		message += ' Total: R ' + total.toFixed(2) + '%0A%0A'; message += 'Please confirm my order. Thank you!';
 
