@@ -422,12 +422,12 @@
 
 		const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-		let message = 'Hello Mzansi Market!'; message += 'May I to place the following order:';
+		let message = 'Hello Mzansi Market!'; message += 'May I place the following order: ';
 
-		cart.forEach((item, index) => { message += (index + 1) + '. ' + item.name + '%0A'; message += ' Qty: ' + item.quantity + '%0A'; message += ' Price: R' + item.price.toFixed(2) + '%0A'; message += ' Subtotal: R ' + (item.price * item.quantity).toFixed(2) + '%0A%0A'; });
+		cart.forEach((item, index) => { message += (index + 1) + '. ' + item.name + '%0A'; message += ' Qty: ' + item.quantity + '%0A'; message += ' Price: R' + item.price.toFixed(2) + '%0A';});
 
 		message += '';
-		message += 'TOTAL: R ' + total.toFixed(2) + '%0A%0A'; message += 'Please confirm my order. Thank you!';
+		message += 'Total: R ' + total.toFixed(2) + '%0A%0A'; message += 'Please confirm my order. Thank you!';
 
 		if (cart.length === 0) { alert('Your shopping cart is empty!'); } else { window.open('https://wa.me/27727237808?text=' + encodeURIComponent(message.replace(/%0A/g, '\n')), '_blank'); }"
 
@@ -479,7 +479,7 @@ const products = [
     },
     {
         id: 3,
-        name: "2 Pce Chicken and Chips",
+        name: "Two Pce Chicken and Chips",
         category: "Food",
         price: 30.00,
         oldPrice: null,
