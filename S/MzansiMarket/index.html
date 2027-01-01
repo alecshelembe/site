@@ -405,11 +405,20 @@
             class="w-full bg-green-700 text-white py-4 rounded-lg font-bold hover:bg-green-800">
             Proceed to Checkout →
         </button>
-		 <a href="#"
-		   onclick="event.preventDefault(); 
-		   window.open('https://wa.me/27727237808?text=' + encodeURIComponent('Hello, I would like to proceed with my order. My total is R' + cart.reduce((sum, item) => sum + item.price * item.quantity, 0).toFixed(2)), '_blank');"
-		   class="w-full bg-green-500 text-white my-2 p-2 rounded-lg font-bold hover:bg-green-700 flex items-center justify-center gap-2">
-		
+		<a href="#" onclick="event.preventDefault();
+
+		const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+		let message = 'Hello Mzansi Market!'; message += 'May I to place the following order:';
+
+		cart.forEach((item, index) => { message += (index + 1) + '. ' + item.name + '%0A'; message += ' Qty: ' + item.quantity + '%0A'; message += ' Price: R' + item.price.toFixed(2) + '%0A'; message += ' Subtotal: R ' + (item.price * item.quantity).toFixed(2) + '%0A%0A'; });
+
+		message += '';
+		message += 'TOTAL: R ' + total.toFixed(2) + '%0A%0A'; message += 'Please confirm my order. Thank you!';
+
+		if (cart.length === 0) { alert('Your shopping cart is empty!'); } else { window.open('https://wa.me/27727237808?text=' + encodeURIComponent(message.replace(/%0A/g, '\n')), '_blank'); }"
+
+		class="w-full bg-green-500 text-white my-2 p-2 rounded-lg font-bold hover:bg-green-700 flex items-center justify-center gap-2">
 		    <i class="fab fa-whatsapp text-xl"></i>
 		    WhatsApp →
 		    <span id="cart-total">
