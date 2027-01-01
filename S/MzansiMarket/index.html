@@ -424,10 +424,9 @@
 
 		let message = 'Hello Mzansi Market!'; message += 'May I place the following order: ';
 
-		cart.forEach((item, index) => { message += (index + 1) + '. ' + item.name + '%0A'; message += ' Qty: ' + item.quantity + '%0A'; message += ' Price: R' + item.price.toFixed(2) + '%0A';});
-
-		message += '';
-		message += 'Total: R ' + total.toFixed(2) + '%0A%0A'; message += 'Please confirm my order. Thank you!';
+		cart.forEach((item, index) => { message += (index + 1) + '. ' + item.name; message += ' Qty: ' + item.quantity;});
+		
+		message += ' Total: R ' + total.toFixed(2) + '%0A%0A'; message += 'Please confirm my order. Thank you!';
 
 		if (cart.length === 0) { alert('Your shopping cart is empty!'); } else { window.open('https://wa.me/27727237808?text=' + encodeURIComponent(message.replace(/%0A/g, '\n')), '_blank'); }"
 
